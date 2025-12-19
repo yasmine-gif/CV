@@ -1,0 +1,393 @@
+/* ============================================
+   VARIABLES CSS - CHANGEZ LES COULEURS ICI !
+   ============================================ */
+:root {
+    /* COULEURS PRINCIPALES - Modifiez ces valeurs pour changer tout le design */
+    --couleur-principale: #2563eb;      /* Bleu vif - utilisé pour les titres */
+    --couleur-secondaire: #1e40af;      /* Bleu foncé - pour les accents */
+    --couleur-sidebar: #f0f9ff;         /* Bleu très clair - fond de la sidebar */
+    --couleur-texte: #1f2937;           /* Gris foncé - texte principal */
+    --couleur-texte-clair: #6b7280;     /* Gris moyen - texte secondaire */
+    --couleur-fond: #ffffff;            /* Blanc - fond général */
+    --couleur-bordure: #e5e7eb;         /* Gris clair - bordures */
+    
+    /* ESPACEMENTS */
+    --espacement-petit: 10px;
+    --espacement-moyen: 20px;
+    --espacement-grand: 30px;
+}
+
+/* ============================================
+   RÉINITIALISATION ET STYLES DE BASE
+   ============================================ */
+/* Supprime les marges et paddings par défaut du navigateur */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Facilite le calcul des dimensions */
+}
+
+/* Style du corps de la page */
+body {
+    font-family: Arial, sans-serif; /* Police simple et lisible */
+    background-color: #f3f4f6; /* Fond gris clair pour toute la page */
+    color: var(--couleur-texte);
+    line-height: 1.6; /* Espacement entre les lignes pour la lisibilité */
+    padding: 20px;
+}
+
+/* ============================================
+   CONTENEUR PRINCIPAL DU CV
+   ============================================ */
+.cv-container {
+    max-width: 1200px; /* Largeur maximale du CV */
+    margin: 0 auto; /* Centre le CV sur la page */
+    background-color: var(--couleur-fond);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Ombre légère pour effet de profondeur */
+    border-radius: 10px; /* Coins arrondis */
+    overflow: hidden; /* Cache ce qui dépasse des coins arrondis */
+}
+
+/* ============================================
+   EN-TÊTE DU CV
+   ============================================ */
+.header {
+    background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-secondaire));
+    /* Dégradé de couleur de gauche à droite */
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+.header-content {
+    display: flex; /* Place l'image et le texte côte à côte */
+    align-items: center; /* Centre verticalement */
+    justify-content: center; /* Centre horizontalement */
+    gap: 30px; /* Espace entre l'image et le texte */
+    flex-wrap: wrap; /* Permet de passer à la ligne sur mobile */
+}
+
+/* PHOTO DE PROFIL */
+.photo-profil {
+    width: 150px; /* MODIFIEZ LA TAILLE ICI */
+    height: 150px; /* MODIFIEZ LA TAILLE ICI */
+    border-radius: 50%; /* Rend l'image ronde (mettez 10px pour coins arrondis) */
+    border: 5px solid white; /* Bordure blanche autour de la photo */
+    object-fit: cover; /* Recadre l'image pour qu'elle remplisse le cercle */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Ombre pour effet de profondeur */
+    transition: transform 0.3s; /* Animation au survol */
+}
+
+/* Effet au survol de la photo - INTERACTIF ! */
+.photo-profil:hover {
+    transform: scale(1.1); /* Agrandit la photo au survol */
+}
+
+.info-header {
+    text-align: left; /* Aligne le texte à gauche */
+}
+
+.info-header h1 {
+    font-size: 2.5em; /* Taille grande pour le nom */
+    margin-bottom: 10px;
+    text-transform: uppercase; /* Met le nom en majuscules */
+    letter-spacing: 2px; /* Espacement entre les lettres */
+}
+
+.titre-poste {
+    font-size: 1.2em;
+    opacity: 0.9; /* Légèrement transparent */
+}
+
+/* ============================================
+   CORPS DU CV (2 COLONNES)
+   ============================================ */
+.cv-body {
+    display: flex; /* Active le mode flexbox pour placer les colonnes côte à côte */
+}
+
+/* ============================================
+   COLONNE DE GAUCHE (SIDEBAR)
+   ============================================ */
+.sidebar {
+    width: 35%; /* Prend 35% de la largeur */
+    background-color: var(--couleur-sidebar);
+    padding: var(--espacement-grand);
+    border-right: 3px solid var(--couleur-principale); /* Bordure à droite */
+}
+
+/* ============================================
+   COLONNE DE DROITE (CONTENU PRINCIPAL)
+   ============================================ */
+.main-content {
+    width: 65%; /* Prend 65% de la largeur */
+    padding: var(--espacement-grand);
+}
+
+/* ============================================
+   SECTIONS (utilisées dans les deux colonnes)
+   ============================================ */
+.section {
+    margin-bottom: var(--espacement-grand);
+}
+
+/* Titres des sections dans la sidebar */
+.section-title {
+    color: var(--couleur-principale);
+    font-size: 1.3em;
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--couleur-principale);
+    text-transform: uppercase;
+}
+
+/* Titres des sections dans le contenu principal */
+.section-title-main {
+    color: var(--couleur-principale);
+    font-size: 1.5em;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid var(--couleur-principale);
+    text-transform: uppercase;
+}
+
+/* ============================================
+   INFORMATIONS PERSONNELLES
+   ============================================ */
+.info-item {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: white;
+    border-radius: 5px;
+    transition: transform 0.3s; /* Animation au survol */
+}
+
+/* Effet au survol - INTERACTIF ! */
+.info-item:hover {
+    transform: translateX(5px); /* Décale légèrement à droite */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.info-label {
+    font-weight: bold;
+    color: var(--couleur-principale);
+    margin-bottom: 5px;
+}
+
+/* ============================================
+   LANGUES
+   ============================================ */
+.langue-item {
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border-left: 4px solid var(--couleur-principale);
+    transition: all 0.3s;
+}
+
+/* Effet au survol - INTERACTIF ! */
+.langue-item:hover {
+    background-color: var(--couleur-principale);
+    color: white;
+    transform: scale(1.05); /* Agrandit légèrement */
+}
+
+/* ============================================
+   LISTES (Compétences, Aptitudes, Intérêts)
+   ============================================ */
+.competences-list,
+.aptitudes-list,
+.interets-list {
+    list-style: none; /* Supprime les puces par défaut */
+}
+
+.competences-list li,
+.aptitudes-list li,
+.interets-list li {
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background-color: white;
+    border-radius: 5px;
+    border-left: 3px solid var(--couleur-principale);
+    transition: all 0.3s;
+}
+
+/* Effet au survol - INTERACTIF ! */
+.competences-list li:hover,
+.aptitudes-list li:hover,
+.interets-list li:hover {
+    background-color: var(--couleur-principale);
+    color: white;
+    padding-left: 20px; /* Décale vers la droite */
+}
+
+/* ============================================
+   EXPÉRIENCES ET FORMATIONS
+   ============================================ */
+.experience-item {
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    border-left: 4px solid var(--couleur-principale);
+    transition: all 0.3s;
+}
+
+/* Effet au survol - INTERACTIF ! */
+.experience-item:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transform: translateY(-3px); /* Soulève légèrement */
+}
+
+.experience-header {
+    display: flex;
+    justify-content: space-between; /* Espace entre le titre et la date */
+    align-items: center;
+    margin-bottom: 10px;
+    flex-wrap: wrap; /* Permet de passer à la ligne si nécessaire */
+}
+
+.experience-titre {
+    color: var(--couleur-secondaire);
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.experience-date {
+    background-color: var(--couleur-principale);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: bold;
+}
+
+.experience-lieu {
+    color: var(--couleur-texte-clair);
+    font-style: italic;
+}
+
+/* ============================================
+   RÉFÉRENCES
+   ============================================ */
+.reference-item {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9fafb;
+    border-radius: 8px;
+    border: 2px solid var(--couleur-bordure);
+    transition: all 0.3s;
+}
+
+/* Effet au survol - INTERACTIF ! */
+.reference-item:hover {
+    border-color: var(--couleur-principale);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.reference-nom {
+    color: var(--couleur-principale);
+    font-size: 1.1em;
+    margin-bottom: 8px;
+}
+
+.reference-item p {
+    color: var(--couleur-texte-clair);
+    margin-bottom: 4px;
+}
+
+/* ============================================
+   PIED DE PAGE
+   ============================================ */
+.footer {
+    background-color: var(--couleur-sidebar);
+    text-align: center;
+    padding: 20px;
+    color: var(--couleur-texte-clair);
+    font-size: 0.9em;
+    border-top: 2px solid var(--couleur-principale);
+}
+
+/* ============================================
+   RESPONSIVE - ADAPTATION MOBILE
+   ============================================ */
+/* Pour les écrans de moins de 768px (tablettes et téléphones) */
+@media (max-width: 768px) {
+    .cv-body {
+        flex-direction: column; /* Les colonnes passent l'une sous l'autre */
+    }
+    
+    .sidebar,
+    .main-content {
+        width: 100%; /* Chaque colonne prend toute la largeur */
+    }
+    
+    .sidebar {
+        border-right: none;
+        border-bottom: 3px solid var(--couleur-principale);
+    }
+    
+    .header-content {
+        flex-direction: column; /* Photo au-dessus du texte sur mobile */
+        text-align: center;
+    }
+    
+    .info-header {
+        text-align: center; /* Centre le texte sur mobile */
+    }
+    
+    .info-header h1 {
+        font-size: 1.8em; /* Nom plus petit sur mobile */
+    }
+    
+    .photo-profil {
+        width: 120px; /* Photo plus petite sur mobile */
+        height: 120px;
+    }
+}
+
+/* ============================================
+   GUIDE DE PERSONNALISATION POUR VOS APPRENANTS
+   ============================================
+   
+   POUR CHANGER LES COULEURS :
+   - Allez en haut du fichier dans la section :root
+   - Changez les valeurs hexadécimales (#2563eb par exemple)
+   - Utilisez un color picker en ligne pour trouver de nouvelles couleurs
+   
+   EXEMPLES DE COMBINAISONS DE COULEURS :
+   
+   1. VERT PROFESSIONNEL :
+      --couleur-principale: #059669;
+      --couleur-secondaire: #047857;
+      --couleur-sidebar: #f0fdf4;
+   
+   2. ROUGE DYNAMIQUE :
+      --couleur-principale: #dc2626;
+      --couleur-secondaire: #b91c1c;
+      --couleur-sidebar: #fef2f2;
+   
+   3. VIOLET CRÉATIF :
+      --couleur-principale: #7c3aed;
+      --couleur-secondaire: #6d28d9;
+      --couleur-sidebar: #faf5ff;
+   
+   4. ORANGE ÉNERGIQUE :
+      --couleur-principale: #ea580c;
+      --couleur-secondaire: #c2410c;
+      --couleur-sidebar: #fff7ed;
+   
+   POUR MODIFIER LA POLICE :
+   - Trouvez la ligne "font-family: Arial, sans-serif;"
+   - Remplacez par : 'Georgia', 'Times New Roman', 'Verdana', etc.
+   
+   POUR MODIFIER LES ESPACEMENTS :
+   - Changez les valeurs dans les variables CSS en haut
+   - --espacement-petit, --espacement-moyen, --espacement-grand
+   
+   POUR AJOUTER VOS PROPRES EFFETS :
+   - Utilisez :hover pour les effets au survol
+   - Utilisez transition pour rendre les animations fluides
+   
+   ============================================ */
